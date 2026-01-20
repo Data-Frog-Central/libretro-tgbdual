@@ -488,6 +488,28 @@ void *retro_get_memory_data(unsigned id)
    return NULL;
 }
 
+int retro_dual_emulated_count(void) {
+   switch (mode) {
+      case MODE_SINGLE_GAME:
+         return 1;
+      
+      case MODE_SINGLE_GAME_DUAL:
+      case MODE_DUAL_GAME:
+         return 2;
+      
+      default:
+         return 1; /* safe fallback */
+   }
+}
+
+size_t retro_dual_get_sram_size(int slot) {
+   return g_gb[slot]->get_rom()->get_sram_size();
+}
+
+void *retro_dual_get_sram_ptr(int slot) {
+   return g_gb[slot]->get_rom()->get_sram();
+}
+
 size_t retro_get_memory_size(unsigned id)
 {
     switch(mode)
